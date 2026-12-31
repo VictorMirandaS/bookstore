@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     # Django Rest Framework
     'rest_framework',
     'product',
+    'order',
 ]
 
 MIDDLEWARE = [

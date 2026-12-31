@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Category, Order, Product
+from .models import Category, Product
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -32,23 +32,3 @@ class ProductSerializer(serializers.ModelSerializer):
         if value < 0:
             raise serializers.ValidationError('O estoque não pode ser negativo.')
         return value
-
-
-class OrderSerializer(serializers.ModelSerializer):
-    products = ProductSerializer(many=True, read_only=True)
-    product_ids = serializers.PrimaryKeyRelatedField(
-        source='products',
-        queryset=Product.objects.all(),
-        many=True,
-        write_only=True,
-        allow_empty=False,
-    )
-    total = serializers.SerializerMethodField()
-
-    class Meta:
-        model = Order
-        fields = ['id', 'user', 'products', 'product_ids', 'total', 'created_at']
-        read_only_fields = ['created_at']
-
-    def get_total(self, order):
-        return str(sum(product.price for product in order.products.all()))

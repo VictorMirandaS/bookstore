@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 
 from product.factories import ProductFactory
-from product.serializers import OrderSerializer
+from order.serializers import OrderSerializer
 
 
 class OrderSerializerTest(TestCase):
